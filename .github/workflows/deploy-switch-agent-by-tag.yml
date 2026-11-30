@@ -25,7 +25,8 @@ permissions:
 
 jobs:
   deploy-switch-agent:
-    runs-on: ubuntu-24.04
+    runs-on:
+      group: bcgov-azure-lz-live-github-managed-runners # GitHub Managed Runners injected into an Azure VNet
     timeout-minutes: 30
     env:
       PROJECT: ${{ github.event.inputs.project }}
