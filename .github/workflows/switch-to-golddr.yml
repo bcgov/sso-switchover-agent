@@ -20,7 +20,8 @@ permissions:
 
 jobs:
   alert-sso-alerts:
-    runs-on: ubuntu-24.04
+    runs-on:
+      group: bcgov-azure-lz-live-github-managed-runners # GitHub Managed Runners injected into an Azure VNet
     timeout-minutes: 60
     steps:
       - name: Choose RC Notification Color
@@ -43,7 +44,8 @@ jobs:
           data: '{"title": " The switch to Gold DR action was triggered for the ${{ github.event.inputs.project }}-${{ github.event.inputs.environment }} project, confirm if ${{ env.RC_NOTIFICATION_JOB_STATUS }}?", "severity": "critical","url": "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"}'
 
   transition-scripts:
-    runs-on: ubuntu-24.04
+    runs-on:
+      group: bcgov-azure-lz-live-github-managed-runners # GitHub Managed Runners injected into an Azure VNet
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
