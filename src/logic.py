@@ -59,14 +59,6 @@ def handle_queues(queue: Queue, processes: list):
                 alert_team_to_switch(item['delay'])
                 logger.debug(item['message'])
 
-            elif item['event'] == 'preemptive_failover':
-                dispatch_action_by_id(config.get("preemptive_failover_workflow_id"))
-                logger.debug(item['message'])
-
-            elif item['event'] == 'preemptive_failback':
-                dispatch_action_by_id(config.get("enable_gold_route_workflow_id"))
-                logger.debug(item['message'])
-
             log_events(item)
 
         except Exception as ex:
