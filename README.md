@@ -28,9 +28,9 @@ The github actions found [here](.github/workflows) can be triggered manually in 
 
 ## Triggering a preemptive failover
 
-The GitHub action `Schedule Preemptive Failover` allows us to schedule sending traffic to the GoldDR cluster. This ensures a service outage of no more than a few seconds.  This can be used when an outage to the Gold cluster is expected or scheduled.  Note that only one outage can be scheduled at a time.
+The GitHub action `Preemeptive Failover` (`preemptive-failover.yml`) immediately sends traffic to the GoldDR cluster. This ensures a service outage of no more than a few seconds.  This can be used when an outage to the Gold cluster is expected or scheduled.
 
-The job is manually triggered by choosing the environment (PRODUCTION, SANDBOX) and (dev, test, prod).  Then setting the start and end time for when traffic is to be sent to the GoldDR cluster `YYYY/MM/DD HH:MM`. When the failback occurs (after the end time) a dev will need to manually put the GoldDR deployment back into standby mode using the action `Set the DR deployment to standby`.
+The job is manually triggered by choosing the project (PRODUCTION, SANDBOX) and the environment (dev, test, prod).  It sets the DR deployment to active, waits for the Keycloak DR pods to be ready, disables the Gold route, and confirms DNS is pointing to GoldDR.  The action does not schedule anything or fail back automatically: when the Gold cluster is ready again, a dev will need to manually restore Gold and put the GoldDR deployment back into standby mode using the action `Set the DR deployment to standby`.
 
 ## The switchover agent
 
