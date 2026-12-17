@@ -115,6 +115,10 @@ jobs:
           source: "mirror"
           kam: "latest"
           oc: "4"
+      - name: Install Helm
+        uses: azure/setup-helm@2f5e7bc67f1f9972ab16657bb795f36d8f04de0e # v5.1.0
+        with:
+          version: v4.3.3
       - name: Authenticate and set sandbox context
         if: (endsWith(github.ref, '/dev') && matrix.license == 'e4ca1d')
         uses: redhat-actions/oc-login@5eb45e848b168b6bf6b8fe7f1561003c12e3c99d # v1.3
@@ -129,7 +133,7 @@ jobs:
         run: |
           namespace=${{ matrix.license }}-${{ matrix.env }}
           helm dep up
-          helm upgrade --install --atomic switch-agent . -n ${namespace} \
+          helm upgrade --install --rollback-on-failure --wait=legacy switch-agent . -n ${namespace} \
           -f values.yaml -f "values-${{ matrix.license }}.yaml" --set image.tag="${{ needs.build-and-push-image.outputs.release_tag }}"
         working-directory: ./helm
 
@@ -147,6 +151,6 @@ jobs:
         run: |
           namespace=${{ matrix.license }}-${{ matrix.env }}
           helm dep up
-          helm upgrade --install --atomic switch-agent . -n ${namespace} \
+          helm upgrade --install --rollback-on-failure --wait=legacy switch-agent . -n ${namespace} \
           -f values.yaml -f "values-${{ matrix.license }}.yaml" --set image.tag="${{ needs.build-and-push-image.outputs.release_tag }}"
         working-directory: ./helm
