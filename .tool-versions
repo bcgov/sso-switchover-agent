@@ -1,6 +1,6 @@
 python 3.12.11
 poetry 1.8.3
-helm 3.10.2
+helm 4.3.3 # This version must be in line with the pinned github action helm versions
 shellcheck 0.8.0
 oc 4.16.0
 kubectl 1.29.0
